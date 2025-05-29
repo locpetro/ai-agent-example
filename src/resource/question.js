@@ -10,7 +10,9 @@ export async function question (c) {
 
   try {
     const reply = await askGemini(message)
-    return c.json({ reply });
+    const response = { reply }
+
+    return c.text(JSON.stringify(response, null, 2));
   } catch (error) {
     return c.json({ error: `Error processing request: ${error.message}` }, 500)
   }

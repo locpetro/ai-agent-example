@@ -10,6 +10,8 @@ app.post('/question', (await import('./src/resource/question.js')).question)
 
 app.post('/es-agent', (await import('./src/resource/elasticsearch-agent.js')).esAgent)
 
+app.post('/exercise1', (await import('./src/resource/exercise1.js')).exercise1)
+
 serve({
   fetch: app.fetch,
   port: 3000

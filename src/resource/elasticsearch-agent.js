@@ -55,9 +55,14 @@ export async function esAgent (c) {
   try {
     let reply = await chatWithGemini(sessionId, message, schemas)
     if (reply.startsWith('```json\n') && reply.endsWith('```')) {
-      reply = JSON.parse(reply.substring(8, reply.length - 3))
+      const esQuery = JSON.parse(reply.substring(8, reply.length - 3))
 
-      return c.json({ reply, sessionId })
+      const response = {
+        sessionId,
+        esQuery
+      }
+
+      return c.text(JSON.stringify(response, null, 2))
     } else {
       return c.json({ error: `Could not build query: ${reply}` }, 400)
     }
