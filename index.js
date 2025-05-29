@@ -12,6 +12,8 @@ app.post('/es-agent', (await import('./src/resource/elasticsearch-agent.js')).es
 
 app.post('/exercise1', (await import('./src/resource/exercise1.js')).exercise1)
 
+app.post('/exercise1', (await import('./src/resource/exercise2.js')).exercise1)
+
 serve({
   fetch: app.fetch,
   port: 3000
