@@ -30,9 +30,11 @@ Here are the available indices and their fields:
 - billing.system (text)
 - billing.billDay (number)
 - billing.trialEndsAt (date, nullable)
-- billing.subscriptionEndsAt (date, nullable)
+- billing.subscriptionExpiresAt (date, nullable)
 - billing.autoUpgrade (boolean, nullable)
 - billing.firstTransactionAt (date, nullable)
+
+the users attribute "billing.subscriptionExpiresAt" will tell the date when the account expires
 
 sites.ownerId is a one to many relationship to users.id
 
