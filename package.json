@@ -1,0 +1,27 @@
+{
+  "name": "ai-agent-example",
+  "version": "1.0.0",
+  "description": "Playground for creating a basic AI Agent",
+  "type": "module",
+  "main": "src/gemini/gemini-basic-client.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/gemini/gemini-basic-client.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com:locpetro/ai-agent-example.git"
+  },
+  "author": "cpetro@luckyorange.com",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/locpetro/ai-agent-example/issues"
+  },
+  "homepage": "https://github.com/locpetro/ai-agent-example#readme",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@hono/node-server": "^1.14.3",
+    "dotenv": "^16.5.0",
+    "hono": "^4.7.10"
+  }
+}
