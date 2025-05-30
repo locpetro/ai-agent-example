@@ -19,8 +19,10 @@
   },
   "homepage": "https://github.com/locpetro/ai-agent-example#readme",
   "dependencies": {
+    "@duckdb/node-api": "^1.3.0-alpha.21",
     "@google/generative-ai": "^0.24.1",
     "@hono/node-server": "^1.14.3",
+    "cheerio": "^1.0.0",
     "dotenv": "^16.5.0",
     "hono": "^4.7.10"
   }
