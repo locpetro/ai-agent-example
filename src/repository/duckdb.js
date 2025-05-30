@@ -25,10 +25,10 @@ export async function storeEmbeddings(docId, records) {
   const appender = await connection.createAppender('vectors')
   for (let i = 0; i < records.length; i++) {
     const r = records[i]
-    appender.appendInteger(i)
-    appender.appendVarchar(docId)
-    appender.appendVarchar(r.chunk)
-    appender.appendArray(new DuckDBArrayValue(r.embedding), ARRAY(FLOAT, r.embedding.length));
+    appender.appendInteger(i) // id
+    appender.appendVarchar(docId) // docId
+    appender.appendVarchar(r.chunk) // chunk
+    appender.appendArray(new DuckDBArrayValue(r.embedding), ARRAY(FLOAT, r.embedding.length)) // embedding
     appender.endRow()
   }
 
