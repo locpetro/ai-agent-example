@@ -21,16 +21,20 @@ export async function embeddingLoader (c) {
  * @param {number} overlap
  * @returns { Promise<{chunk: string, embedding: number[] }[]> }
  */
-async function chunkTextWithOverlap(text, chunkSize = 300, overlap = 40) {
+async function chunkTextWithOverlap(text, chunkSize = 100, overlap = 20) {
   const words = text.split(/\s+/)
   const chunks = []
   const promises = []
+  let counter = 0
 
   for (let i = 0; i < words.length; i += (chunkSize - overlap)) {
     const chunk = words.slice(i, i + chunkSize).join(" ")
+    const count = counter++
 
+    // asynchronously get embeddings but try and keep the chunks in order.  not sure if it makes
+    // a difference, but I figure it was worth doing it (for no real reason other than 'it feels right')
     promises.push(embedText(chunk).then(embedding => {
-      chunks.push({ chunk, embedding: embedding })
+      chunks[count] = { chunk, embedding }
     }))
   }
 

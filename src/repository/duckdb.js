@@ -7,7 +7,10 @@ import {
   DuckDBArrayValue,
   ARRAY
 } from '@duckdb/node-api'
-const instance = await DuckDBInstance.create(':memory:')
+
+// uncomment if you want duckdb to be in memory only.  data gets purged on every restart of the app
+// const instance = await DuckDBInstance.create(':memory:')
+const instance = await DuckDBInstance.create('vectordb.duckdb')
 const connection = await DuckDBConnection.create(instance)
 
 await createTable()
@@ -35,16 +38,17 @@ export async function storeEmbeddings(docId, records) {
 /**
  * performs an approximate nearest neighbor search on the vector database
  * @param {number[]} queryVector
- * @returns {Promise<void>}
+ * @returns {Promise<Record<string, *>[]>}
  */
 export async function searchNearestNeighbor(queryVector) {
   const stmt = await connection.prepare(
-    'SELECT id, chunk FROM vectors ORDER BY embedding <-> $1 LIMIT 3'
+    'SELECT id, chunk FROM vectors ORDER BY embedding <-> $1, id LIMIT 3'
   )
 
   stmt.bindList(1, listValue(queryVector), LIST(FLOAT))
   const result = await stmt.run()
-  console.log(result.rowCount)
+
+  return result.getRowObjects()
 }
 
 
@@ -55,7 +59,7 @@ async function createTable() {
 
   // Create a table with fixed-size arrays for embeddings
   await connection.run(`
-  CREATE TABLE vectors (
+  CREATE TABLE IF NOT EXISTS vectors (
     id INTEGER,
     doc_id VARCHAR(4000),
     chunk TEXT,

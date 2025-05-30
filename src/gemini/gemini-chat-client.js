@@ -4,6 +4,14 @@ import { model } from './gemini-config.js'
 // in production, this context would be maintained in redis
 const sessionContext = {}
 
+/**
+ * chat with gemini where the sessionId keeps track of chat history and an optional systemInstruction
+ * allows for additional context before the chat starts
+ * @param {uuid} sessionId
+ * @param {string} message
+ * @param {string} systemInstruction
+ * @returns {Promise<string>}
+ */
 export async function chatWithGemini(sessionId, message, systemInstruction='') {
   if (!sessionContext[sessionId]) {
     sessionContext[sessionId] = []
